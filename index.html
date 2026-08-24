@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EMIR MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+:root{
+    --bg:#0b0d12;
+    --card:#131720;
+    --card2:#191e29;
+    --text:#fff;
+    --muted:#9299a8;
+    --primary:#6c5ce7;
+    --primary2:#8b7cff;
+    --danger:#ff4757;
+    --success:#2ed573;
+    --border:#262c38;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:72px;
+    background:rgba(11,13,18,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    padding:0 5%;
+    gap:25px;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:var(--primary2);
+}
+
+.search{
+    flex:1;
+    max-width:650px;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:white;
+    padding:13px 45px 13px 18px;
+    border-radius:12px;
+    outline:none;
+}
+
+.search input:focus{
+    border-color:var(--primary);
+}
+
+.search-icon{
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+}
+
+.header-buttons{
+    margin-left:auto;
+    display:flex;
+    gap:10px;
+}
+
+.icon-btn{
+    width:43px;
+    height:43px;
+    border-radius:11px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    position:relative;
+}
+
+.icon-btn:hover{
+    background:var(--card2);
+}
+
+.badge{
+    position:absolute;
+    right:-5px;
+    top:-5px;
+    background:var(--danger);
+    color:white;
+    min-width:19px;
+    height:19px;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+}
+
+.hero{
+    margin-top:30px;
+    min-height:360px;
+    border-radius:25px;
+    padding:55px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(139,124,255,.5),transparent 30%),
+        radial-gradient(circle at 20% 80%,rgba(108,92,231,.3),transparent 35%),
+        linear-gradient(135deg,#171a27,#0d0f16);
+    border:1px solid var(--border);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:clamp(35px,5vw,65px);
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--primary2);
+}
+
+.hero p{
+    color:#b8bdc9;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.btn{
+    border:0;
+    border-radius:11px;
+    padding:12px 18px;
+    color:white;
+    background:var(--primary);
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    background:var(--primary2);
+}
+
+.btn.secondary{
+    background:var(--card2);
+    border:1px solid var(--border);
+}
+
+.btn.danger{
+    background:var(--danger);
+}
+
+.btn.success{
+    background:var(--success);
+    color:#07140c;
+}
+
+.categories{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:28px 0;
+}
+
+.category{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    padding:11px 18px;
+    border-radius:30px;
+    white-space:nowrap;
+}
+
+.category.active,
+.category:hover{
+    background:var(--primary);
+    border-color:var(--primary);
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:25px 0 18px;
+}
+
+.section-header h2{
+    font-size:25px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.product{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    transition:.2s;
+    position:relative;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+    border-color:#3a4150;
+}
+
+.product-img{
+    height:205px;
+    background:#202532;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.favorite{
+    position:absolute;
+    right:12px;
+    top:12px;
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:rgba(0,0,0,.6);
+    color:white;
+    font-size:18px;
+}
+
+.favorite.active{
+    color:#ff4757;
+}
+
+.product-info{
+    padding:16px;
+}
+
+.product-category{
+    color:var(--primary2);
+    font-size:12px;
+    font-weight:bold;
+    text-transform:uppercase;
+}
+
+.product h3{
+    margin:8px 0;
+    font-size:17px;
+}
+
+.product-description{
+    color:var(--muted);
+    font-size:13px;
+    height:38px;
+    overflow:hidden;
+}
+
+.seller{
+    color:#aeb4c1;
+    font-size:12px;
+    margin-top:10px;
+}
+
+.product-bottom{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price{
+    font-size:20px;
+    font-weight:900;
+}
+
+.product-bottom .btn{
+    padding:9px 12px;
+}
+
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:70px 10px;
+    grid-column:1/-1;
+}
+
+footer{
+    margin-top:70px;
+    border-top:1px solid var(--border);
+    padding:35px 5%;
+    color:var(--muted);
+    text-align:center;
+}
+
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:2000;
+}
+
+.overlay.show{
+    display:block;
+}
+
+.modal{
+    position:fixed;
+    z-index:2100;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:92%;
+    max-width:850px;
+    max-height:90vh;
+    overflow:auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    display:none;
+}
+
+.modal.show{
+    display:block;
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.close{
+    border:0;
+    background:var(--card2);
+    color:white;
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    font-size:20px;
+}
+
+.cart-item{
+    display:flex;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-item img{
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.cart-item-info h4{
+    margin-bottom:8px;
+}
+
+.cart-item-price{
+    color:var(--primary2);
+    font-weight:bold;
+}
+
+.cart-controls{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    margin-top:10px;
+}
+
+.qty{
+    width:30px;
+    height:30px;
+    border:1px solid var(--border);
+    background:var(--card2);
+    color:white;
+    border-radius:7px;
+}
+
+.cart-total{
+    margin-top:22px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.form{
+    display:grid;
+    gap:14px;
+}
+
+.form-group{
+    display:grid;
+    gap:7px;
+}
+
+.form label{
+    font-size:13px;
+    color:#b9bfca;
+}
+
+.form input,
+.form textarea,
+.form select{
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:white;
+    border-radius:10px;
+    padding:12px;
+    outline:none;
+}
+
+.form textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:var(--card2);
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:14px;
+}
+
+.stat small{
+    color:var(--muted);
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    margin-top:8px;
+}
+
+.order{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:10px;
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.status{
+    padding:5px 9px;
+    background:rgba(46,213,115,.15);
+    color:var(--success);
+    border-radius:20px;
+    font-size:12px;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    z-index:5000;
+    background:#171c27;
+    border:1px solid var(--border);
+    color:white;
+    padding:14px 18px;
+    border-radius:12px;
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+    transform:translateY(100px);
+    opacity:0;
+    transition:.3s;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+    overflow:auto;
+}
+
+.tab{
+    background:var(--card2);
+    color:white;
+    border:1px solid var(--border);
+    padding:10px 15px;
+    border-radius:9px;
+}
+
+.tab.active{
+    background:var(--primary);
+}
+
+@media(max-width:1000px){
+    .products{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:750px){
+    header{
+        height:auto;
+        min-height:70px;
+        flex-wrap:wrap;
+        padding:12px 5%;
+    }
+
+    .search{
+        order:3;
+        flex-basis:100%;
+    }
+
+    .hero{
+        padding:35px 25px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:480px){
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .header-buttons{
+        gap:5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        EMIR<span>MARKET</span>
+    </div>
+
+    <div class="search">
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Ürün ara..."
+            oninput="filterProducts()"
+        >
+        <span class="search-icon">⌕</span>
+    </div>
+
+    <div class="header-buttons">
+
+        <button
+            class="icon-btn"
+            onclick="openFavorites()"
+            title="Favoriler"
+        >
+            ♡
+            <span class="badge" id="favoriteBadge">0</span>
+        </button>
+
+        <button
+            class="icon-btn"
+            onclick="openCart()"
+            title="Sepet"
+        >
+            🛒
+            <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <button
+            class="icon-btn"
+            onclick="openDashboard()"
+            title="Satıcı Paneli"
+        >
+            👤
+        </button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                İhtiyacın olan<br>
+                <span>her şey burada.</span>
+            </h1>
+
+            <p>
+                EMIR MARKET ile farklı kategorilerdeki ürünleri keşfet,
+                favorilerine ekle ve sepetini oluştur.
+            </p>
+
+            <button
+                class="btn"
+                onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})"
+            >
+                Ürünleri Keşfet →
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="categories">
+
+        <button
+            class="category active"
+            onclick="selectCategory('Tümü',this)"
+        >
+            Tümü
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('Elektronik',this)"
+        >
+            📱 Elektronik
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('Oyun',this)"
+        >
+            🎮 Oyun
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('Giyim',this)"
+        >
+            👕 Giyim
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('Ev',this)"
+        >
+            🏠 Ev
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('Aksesuar',this)"
+        >
+            🎧 Aksesuar
+        </button>
+
+    </div>
+
+    <section id="productsSection">
+
+        <div class="section-header">
+            <h2>Öne Çıkan Ürünler</h2>
+            <span id="productCount" style="color:var(--muted)"></span>
+        </div>
+
+        <div
+            class="products"
+            id="products"
+        ></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>EMIR MARKET</strong>
+    <br><br>
+    Marketplace MVP • Demo sürümü
+    <br>
+    Gerçek ödeme altyapısı içermez.
+</footer>
+
+
+<!-- OVERLAY -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeAllModals()"
+></div>
+
+
+<!-- CART MODAL -->
+
+<div
+    class="modal"
+    id="cartModal"
+>
+
+    <div class="modal-header">
+
+        <h2>🛒 Sepetim</h2>
+
+        <button
+            class="close"
+            onclick="closeAllModals()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div id="cartContent"></div>
+
+</div>
+
+
+<!-- FAVORITES -->
+
+<div
+    class="modal"
+    id="favoritesModal"
+>
+
+    <div class="modal-header">
+
+        <h2>♡ Favorilerim</h2>
+
+        <button
+            class="close"
+            onclick="closeAllModals()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div
+        class="products"
+        id="favoritesContent"
+    ></div>
+
+</div>
+
+
+<!-- CHECKOUT -->
+
+<div
+    class="modal"
+    id="checkoutModal"
+>
+
+    <div class="modal-header">
+
+        <h2>📦 Sipariş Bilgileri</h2>
+
+        <button
+            class="close"
+            onclick="closeAllModals()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <form
+        class="form"
+        onsubmit="createOrder(event)"
+    >
+
+        <div class="form-group">
+            <label>Ad Soyad</label>
+            <input
+                id="customerName"
+                required
+                placeholder="Adınız ve soyadınız"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Telefon</label>
+            <input
+                id="customerPhone"
+                required
+                placeholder="05xx xxx xx xx"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Teslimat Adresi</label>
+            <textarea
+                id="customerAddress"
+                required
+                placeholder="Teslimat adresiniz"
+            ></textarea>
+        </div>
+
+        <div
+            style="
+                background:var(--card2);
+                padding:15px;
+                border-radius:10px;
+                color:#b9bfca;
+            "
+        >
+            Bu demo sürümünde gerçek ödeme alınmaz.
+            Sipariş yalnızca tarayıcı üzerinde oluşturulur.
+        </div>
+
+        <button
+            class="btn success"
+            type="submit"
+        >
+            Siparişi Oluştur
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- PRODUCT DETAIL -->
+
+<div
+    class="modal"
+    id="productModal"
+>
+
+    <div id="productDetail"></div>
+
+</div>
+
+
+<!-- SELLER DASHBOARD -->
+
+<div
+    class="modal"
+    id="dashboardModal"
+>
+
+    <div class="modal-header">
+
+        <h2>📊 Satıcı Paneli</h2>
+
+        <button
+            class="close"
+            onclick="closeAllModals()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="stat">
+            <small>Toplam Ürün</small>
+            <strong id="statProducts">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Toplam Sipariş</small>
+            <strong id="statOrders">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Favoriler</small>
+            <strong id="statFavorites">0</strong>
+        </div>
+
+    </div>
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            onclick="dashboardTab('products',this)"
+        >
+            Ürünler
+        </button>
+
+        <button
+            class="tab"
+            onclick="dashboardTab('orders',this)"
+        >
+            Siparişler
+        </button>
+
+        <button
+            class="tab"
+            onclick="dashboardTab('add',this)"
+        >
+            + Ürün Ekle
+        </button>
+
+    </div>
+
+    <div id="dashboardContent"></div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+/* =========================================================
+   EMIR MARKETPLACE MVP
+   ========================================================= */
+
+
+const defaultProducts = [
+
+    {
+        id:1,
+        name:"Samsung Galaxy A55",
+        price:14999,
+        category:"Elektronik",
+        seller:"Emir Teknoloji",
+        rating:4.8,
+        stock:12,
+        image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+        description:"Güçlü performans ve yüksek kaliteli ekran deneyimi."
+    },
+
+    {
+        id:2,
+        name:"Kablosuz Gaming Mouse",
+        price:899,
+        category:"Oyun",
+        seller:"GameStore",
+        rating:4.7,
+        stock:25,
+        image:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80",
+        description:"Oyuncular için hızlı tepki süresine sahip kablosuz mouse."
+    },
+
+    {
+        id:3,
+        name:"RGB Gaming Kulaklık",
+        price:1299,
+        category:"Aksesuar",
+        seller:"GameStore",
+        rating:4.6,
+        stock:18,
+        image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+        description:"RGB aydınlatmalı gaming kulaklık."
+    },
+
+    {
+        id:4,
+        name:"Oversize Siyah Tişört",
+        price:499,
+        category:"Giyim",
+        seller:"UrbanWear",
+        rating:4.5,
+        stock:40,
+        image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        description:"Günlük kullanım için rahat oversize tişört."
+    },
+
+    {
+        id:5,
+        name:"LED Masa Lambası",
+        price:699,
+        category:"Ev",
+        seller:"HomeTech",
+        rating:4.4,
+        stock:20,
+        image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
+        description:"Çalışma masanız için modern LED aydınlatma."
+    },
+
+    {
+        id:6,
+        name:"Mekanik Gaming Klavye",
+        price:1799,
+        category:"Oyun",
+        seller:"GameStore",
+        rating:4.9,
+        stock:15,
+        image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+        description:"Mekanik switch'li RGB oyuncu klavyesi."
+    },
+
+    {
+        id:7,
+        name:"Bluetooth Hoparlör",
+        price:1099,
+        category:"Elektronik",
+        seller:"Emir Teknoloji",
+        rating:4.6,
+        stock:22,
+        image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80",
+        description:"Taşınabilir ve güçlü ses deneyimi."
+    },
+
+    {
+        id:8,
+        name:"Gaming Mousepad XL",
+        price:399,
+        category:"Aksesuar",
+        seller:"GameStore",
+        rating:4.8,
+        stock:50,
+        image:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=80",
+        description:"Geniş yüzeyli gaming mousepad."
+    }
+
+];
+
+
+let products =
+    JSON.parse(localStorage.getItem("emir_products")) ||
+    defaultProducts;
+
+let cart =
+    JSON.parse(localStorage.getItem("emir_cart")) ||
+    [];
+
+let favorites =
+    JSON.parse(localStorage.getItem("emir_favorites")) ||
+    [];
+
+let orders =
+    JSON.parse(localStorage.getItem("emir_orders")) ||
+    [];
+
+let currentCategory = "Tümü";
+
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+
+function saveAll(){
+
+    localStorage.setItem(
+        "emir_products",
+        JSON.stringify(products)
+    );
+
+    localStorage.setItem(
+        "emir_cart",
+        JSON.stringify(cart)
+    );
+
+    localStorage.setItem(
+        "emir_favorites",
+        JSON.stringify(favorites)
+    );
+
+    localStorage.setItem(
+        "emir_orders",
+        JSON.stringify(orders)
+    );
+
+}
+
+
+/* =========================================================
+   FORMAT
+   ========================================================= */
+
+function formatPrice(price){
+
+    return new Intl.NumberFormat(
+        "tr-TR",
+        {
+            style:"currency",
+            currency:"TRY",
+            maximumFractionDigits:0
+        }
+    ).format(price);
+
+}
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer =
+        setTimeout(
+            () => toast.classList.remove("show"),
+            2500
+        );
+
+}
+
+
+/* =========================================================
+   PRODUCT RENDER
+   ========================================================= */
+
+function renderProducts(list = products){
+
+    const container =
+        document.getElementById("products");
+
+    document.getElementById("productCount").textContent =
+        `${list.length} ürün`;
+
+    if(!list.length){
+
+        container.innerHTML =
+            `<div class="empty">
+                😕 Aradığın ürün bulunamadı.
+             </div>`;
+
+        return;
+
+    }
+
+    container.innerHTML =
+        list.map(productCard).join("");
+
+}
+
+
+function productCard(product){
+
+    const isFavorite =
+        favorites.includes(product.id);
+
+    return `
+
+        <article class="product">
+
+            <div
+                class="product-img"
+                onclick="openProduct(${product.id})"
+                style="cursor:pointer"
+            >
+
+                <img
+                    src="${product.image}"
+                    alt="${escapeHtml(product.name)}"
+                    onerror="this.src='https://via.placeholder.com/800x500?text=EMIR+MARKET'"
+                >
+
+                <button
+                    class="favorite ${isFavorite ? "active":""}"
+                    onclick="toggleFavorite(event,${product.id})"
+                >
+                    ${isFavorite ? "♥":"♡"}
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${escapeHtml(product.category)}
+                </div>
+
+                <h3>
+                    ${escapeHtml(product.name)}
+                </h3>
+
+                <div class="product-description">
+                    ${escapeHtml(product.description)}
+                </div>
+
+                <div class="seller">
+                    👤 ${escapeHtml(product.seller)}
+                    · ⭐ ${product.rating}
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ${formatPrice(product.price)}
+                    </div>
+
+                    <button
+                        class="btn"
+                        onclick="addToCart(${product.id})"
+                    >
+                        Sepete Ekle
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+function escapeHtml(text){
+
+    return String(text)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+function selectCategory(category,button){
+
+    currentCategory = category;
+
+    document
+        .querySelectorAll(".category")
+        .forEach(x => x.classList.remove("active"));
+
+    button.classList.add("active");
+
+    filterProducts();
+
+}
+
+
+function filterProducts(){
+
+    const search =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+    let filtered = products.filter(product => {
+
+        const categoryMatch =
+            currentCategory === "Tümü" ||
+            product.category === currentCategory;
+
+        const searchMatch =
+            !search ||
+            product.name.toLowerCase().includes(search) ||
+            product.description.toLowerCase().includes(search) ||
+            product.seller.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+
+    });
+
+    renderProducts(filtered);
+
+}
+
+
+/* =========================================================
+   FAVORITES
+   ========================================================= */
+
+function toggleFavorite(event,id){
+
+    event.stopPropagation();
+
+    if(favorites.includes(id)){
+
+        favorites =
+            favorites.filter(x => x !== id);
+
+        showToast("Favorilerden çıkarıldı.");
+
+    }else{
+
+        favorites.push(id);
+
+        showToast("Favorilere eklendi.");
+
+    }
+
+    saveAll();
+
+    updateBadges();
+
+    filterProducts();
+
+}
+
+
+function openFavorites(){
+
+    const modal =
+        document.getElementById("favoritesModal");
+
+    const container =
+        document.getElementById("favoritesContent");
+
+    const list =
+        products.filter(
+            product => favorites.includes(product.id)
+        );
+
+    if(!list.length){
+
+        container.innerHTML =
+            `<div class="empty">
+                Henüz favori ürünün yok.
+             </div>`;
+
+    }else{
+
+        container.innerHTML =
+            list.map(productCard).join("");
+
+    }
+
+    openModal(modal);
+
+}
+
+
+/* =========================================================
+   CART
+   ========================================================= */
+
+function addToCart(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    if(!product){
+        return;
+    }
+
+    if(product.stock <= 0){
+
+        showToast("Bu ürün stokta yok.");
+
+        return;
+
+    }
+
+    const existing =
+        cart.find(item => item.id === id);
+
+    if(existing){
+
+        if(existing.quantity >= product.stock){
+
+            showToast("Stok miktarına ulaştın.");
+
+            return;
+
+        }
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+            id:id,
+            quantity:1
+        });
+
+    }
+
+    saveAll();
+
+    updateBadges();
+
+    showToast("Ürün sepete eklendi.");
+
+}
+
+
+function removeFromCart(id){
+
+    cart =
+        cart.filter(item => item.id !== id);
+
+    saveAll();
+
+    updateBadges();
+
+    renderCart();
+
+}
+
+
+function changeQuantity(id,change){
+
+    const item =
+        cart.find(x => x.id === id);
+
+    const product =
+        products.find(x => x.id === id);
+
+    if(!item || !product){
+        return;
+    }
+
+    item.quantity += change;
+
+    if(item.quantity <= 0){
+
+        removeFromCart(id);
+
+        return;
+
+    }
+
+    if(item.quantity > product.stock){
+
+        item.quantity = product.stock;
+
+        showToast("Stok sınırına ulaştın.");
+
+    }
+
+    saveAll();
+
+    updateBadges();
+
+    renderCart();
+
+}
+
+
+function getCartTotal(){
+
+    return cart.reduce(
+        (total,item) => {
+
+            const product =
+                products.find(p => p.id === item.id);
+
+            if(!product){
+                return total;
+            }
+
+            return total +
+                product.price * item.quantity;
+
+        },
+        0
+    );
+
+}
+
+
+function getCartCount(){
+
+    return cart.reduce(
+        (total,item) => total + item.quantity,
+        0
+    );
+
+}
+
+
+function renderCart(){
+
+    const container =
+        document.getElementById("cartContent");
+
+    if(!cart.length){
+
+        container.innerHTML =
+            `<div class="empty">
+                🛒 Sepetin şu an boş.
+             </div>`;
+
+        return;
+
+    }
+
+    let html = "";
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(p => p.id === item.id);
+
+        if(!product){
+            return;
+        }
+
+        html += `
+
+            <div class="cart-item">
+
+                <img
+                    src="${product.image}"
+                    onerror="this.src='https://via.placeholder.com/200'"
+                >
+
+                <div class="cart-item-info">
+
+                    <h4>
+                        ${escapeHtml(product.name)}
+                    </h4>
+
+                    <div class="cart-item-price">
+                        ${formatPrice(product.price)}
+                    </div>
+
+                    <div class="cart-controls">
+
+                        <button
+                            class="qty"
+                            onclick="changeQuantity(${product.id},-1)"
+                        >
+                            −
+                        </button>
+
+                        <strong>
+                            ${item.quantity}
+                        </strong>
+
+                        <button
+                            class="qty"
+                            onclick="changeQuantity(${product.id},1)"
+                        >
+                            +
+                        </button>
+
+                        <button
+                            class="qty"
+                            onclick="removeFromCart(${product.id})"
+                            style="margin-left:auto;color:#ff4757"
+                        >
+                            🗑
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    html += `
+
+        <div class="cart-total">
+
+            <span>Toplam</span>
+
+            <span>
+                ${formatPrice(getCartTotal())}
+            </span>
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="openCheckout()"
+            style="width:100%;margin-top:18px"
+        >
+            Siparişi Tamamla
+        </button>
+
+    `;
+
+    container.innerHTML = html;
+
+}
+
+
+function openCart(){
+
+    renderCart();
+
+    openModal(
+        document.getElementById("cartModal")
+    );
+
+}
+
+
+/* =========================================================
+   PRODUCT DETAIL
+   ========================================================= */
+
+function openProduct(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    if(!product){
+        return;
+    }
+
+    document.getElementById("productDetail").innerHTML = `
+
+        <button
+            class="close"
+            onclick="closeAllModals()"
+            style="float:right"
+        >
+            ×
+        </button>
+
+        <img
+            src="${product.image}"
+            style="
+                width:100%;
+                max-height:350px;
+                object-fit:cover;
+                border-radius:15px;
+                margin-bottom:20px
+            "
+        >
+
+        <div class="product-category">
+            ${escapeHtml(product.category)}
+        </div>
+
+        <h1 style="margin:8px 0 15px">
+            ${escapeHtml(product.name)}
+        </h1>
+
+        <p style="color:var(--muted);line-height:1.7">
+            ${escapeHtml(product.description)}
+        </p>
+
+        <div style="margin:20px 0;color:#b9bfca">
+            👤 Satıcı: ${escapeHtml(product.seller)}
+            <br>
+            ⭐ ${product.rating}
+            <br>
+            📦 Stok: ${product.stock}
+        </div>
+
+        <div
+            style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:15px;
+            "
+        >
+
+            <strong style="font-size:28px">
+                ${formatPrice(product.price)}
+            </strong>
+
+            <button
+                class="btn"
+                onclick="addToCart(${product.id});closeAllModals()"
+            >
+                Sepete Ekle
+            </button>
+
+        </div>
+
+    `;
+
+    openModal(
+        document.getElementById("productModal")
+    );
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+   ========================================================= */
+
+function openCheckout(){
+
+    if(!cart.length){
+
+        showToast("Sepetin boş.");
+
+        return;
+
+    }
+
+    closeAllModals();
+
+    openModal(
+        document.getElementById("checkoutModal")
+    );
+
+}
+
+
+function createOrder(event){
+
+    event.preventDefault();
+
+    if(!cart.length){
+
+        showToast("Sepetin boş.");
+
+        return;
+
+    }
+
+    const name =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("customerPhone").value.trim();
+
+    const address =
+        document.getElementById("customerAddress").value.trim();
+
+    if(!name || !phone || !address){
+
+        showToast("Lütfen tüm alanları doldur.");
+
+        return;
+
+    }
+
+    const order = {
+
+        id:
+            "ORD-" +
+            Date.now().toString().slice(-8),
+
+        date:
+            new Date().toLocaleString("tr-TR"),
+
+        customer:{
+            name,
+            phone,
+            address
+        },
+
+        items:
+            cart.map(item => {
+
+                const product =
+                    products.find(p => p.id === item.id);
+
+                return {
+                    id:item.id,
+                    name:product.name,
+                    price:product.price,
+                    quantity:item.quantity
+                };
+
+            }),
+
+        total:getCartTotal(),
+
+        status:"Hazırlanıyor"
+
+    };
+
+    orders.unshift(order);
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(p => p.id === item.id);
+
+        if(product){
+
+            product.stock =
+                Math.max(
+                    0,
+                    product.stock - item.quantity
+                );
+
+        }
+
+    });
+
+    cart = [];
+
+    saveAll();
+
+    updateBadges();
+
+    document
+        .getElementById("checkoutModal")
+        .classList.remove("show");
+
+    document
+        .getElementById("overlay")
+        .classList.remove("show");
+
+    event.target.reset();
+
+    showToast(
+        `Sipariş oluşturuldu: ${order.id}`
+    );
+
+    renderProducts();
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+function openDashboard(){
+
+    updateDashboardStats();
+
+    dashboardTab(
+        "products",
+        document.querySelector(".tab")
+    );
+
+    openModal(
+        document.getElementById("dashboardModal")
+    );
+
+}
+
+
+function updateDashboardStats(){
+
+    document.getElementById("statProducts")
+        .textContent = products.length;
+
+    document.getElementById("statOrders")
+        .textContent = orders.length;
+
+    document.getElementById("statFavorites")
+        .textContent = favorites.length;
+
+}
+
+
+function dashboardTab(type,button){
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(
+            x => x.classList.remove("active")
+        );
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    const content =
+        document.getElementById("dashboardContent");
+
+    if(type === "products"){
+
+        if(!products.length){
+
+            content.innerHTML =
+                `<div class="empty">
+                    Ürün bulunamadı.
+                 </div>`;
+
+            return;
+
+        }
+
+        content.innerHTML = `
+
+            ${products.map(product => `
+
+                <div
+                    class="order"
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        gap:15px
+                    "
+                >
+
+                    <div>
+
+                        <strong>
+                            ${escapeHtml(product.name)}
+                        </strong>
+
+                        <div
+                            style="
+                                color:var(--muted);
+                                margin-top:5px
+                            "
+                        >
+                            ${formatPrice(product.price)}
+                            · Stok: ${product.stock}
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn danger"
+                        onclick="deleteProduct(${product.id})"
+                    >
+                        Sil
+                    </button>
+
+                </div>
+
+            `).join("")}
+
+        `;
+
+    }
+
+
+    if(type === "orders"){
+
+        if(!orders.length){
+
+            content.innerHTML =
+                `<div class="empty">
+                    Henüz sipariş bulunmuyor.
+                 </div>`;
+
+            return;
+
+        }
+
+        content.innerHTML =
+            orders.map(order => `
+
+                <div class="order">
+
+                    <div class="order-top">
+
+                        <strong>
+                            ${order.id}
+                        </strong>
+
+                        <span class="status">
+                            ${order.status}
+                        </span>
+
+                    </div>
+
+                    <div
+                        style="
+                            color:var(--muted);
+                            margin-top:10px
+                        "
+                    >
+                        ${order.date}
+                        <br>
+                        Müşteri: ${escapeHtml(order.customer.name)}
+                        <br>
+                        Toplam:
+                        <strong style="color:white">
+                            ${formatPrice(order.total)}
+                        </strong>
+                    </div>
+
+                </div>
+
+            `).join("");
+
+    }
+
+
+    if(type === "add"){
+
+        content.innerHTML = `
+
+            <form
+                class="form"
+                onsubmit="addProduct(event)"
+            >
+
+                <div class="form-group">
+                    <label>Ürün adı</label>
+                    <input
+                        id="newName"
+                        required
+                        placeholder="Örn: Gaming Monitör"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Fiyat</label>
+                    <input
+                        id="newPrice"
+                        type="number"
+                        min="0"
+                        required
+                        placeholder="2500"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Kategori</label>
+
+                    <select id="newCategory">
+
+                        <option>Elektronik</option>
+                        <option>Oyun</option>
+                        <option>Giyim</option>
+                        <option>Ev</option>
+                        <option>Aksesuar</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Stok</label>
+                    <input
+                        id="newStock"
+                        type="number"
+                        min="0"
+                        required
+                        value="10"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Satıcı</label>
+                    <input
+                        id="newSeller"
+                        required
+                        value="Emir Store"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Görsel URL</label>
+                    <input
+                        id="newImage"
+                        placeholder="https://..."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <textarea
+                        id="newDescription"
+                        required
+                        placeholder="Ürün açıklaması"
+                    ></textarea>
+                </div>
+
+                <button
+                    class="btn success"
+                    type="submit"
+                >
+                    Ürünü Yayınla
+                </button>
+
+            </form>
+
+        `;
+
+    }
+
+}
+
+
+function addProduct(event){
+
+    event.preventDefault();
+
+    const product = {
+
+        id:
+            Date.now(),
+
+        name:
+            document.getElementById("newName").value.trim(),
+
+        price:
+            Number(
+                document.getElementById("newPrice").value
+            ),
+
+        category:
+            document.getElementById("newCategory").value,
+
+        stock:
+            Number(
+                document.getElementById("newStock").value
+            ),
+
+        seller:
+            document.getElementById("newSeller").value.trim(),
+
+        image:
+            document.getElementById("newImage").value.trim() ||
+            "https://via.placeholder.com/800x500?text=EMIR+MARKET",
+
+        description:
+            document.getElementById("newDescription").value.trim(),
+
+        rating:
+            5
+
+    };
+
+    products.unshift(product);
+
+    saveAll();
+
+    renderProducts();
+
+    updateDashboardStats();
+
+    showToast("Ürün başarıyla eklendi.");
+
+    dashboardTab(
+        "products",
+        document.querySelector(".tab")
+    );
+
+}
+
+
+function deleteProduct(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    if(!product){
+        return;
+    }
+
+    const confirmed =
+        confirm(
+            `"${product.name}" ürününü silmek istediğine emin misin?`
+        );
+
+    if(!confirmed){
+        return;
+    }
+
+    products =
+        products.filter(p => p.id !== id);
+
+    favorites =
+        favorites.filter(x => x !== id);
+
+    cart =
+        cart.filter(x => x.id !== id);
+
+    saveAll();
+
+    renderProducts();
+
+    updateBadges();
+
+    updateDashboardStats();
+
+    dashboardTab(
+        "products",
+        document.querySelector(".tab")
+    );
+
+    showToast("Ürün silindi.");
+
+}
+
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+function openModal(modal){
+
+    document
+        .getElementById("overlay")
+        .classList.add("show");
+
+    modal.classList.add("show");
+
+}
+
+
+function closeAllModals(){
+
+    document
+        .getElementById("overlay")
+        .classList.remove("show");
+
+    document
+        .querySelectorAll(".modal")
+        .forEach(
+            modal => modal.classList.remove("show")
+        );
+
+}
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+function updateBadges(){
+
+    document.getElementById("cartBadge")
+        .textContent = getCartCount();
+
+    document.getElementById("favoriteBadge")
+        .textContent = favorites.length;
+
+}
+
+
+/* =========================================================
+   ESC KEY
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(event.key === "Escape"){
+
+            closeAllModals();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   START
+   ========================================================= */
+
+renderProducts();
+
+updateBadges();
+
+</script>
+
+</body>
+</html>
